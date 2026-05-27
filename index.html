@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>TOPIK 제1과 어휘</title>
+
+<!-- PWA Meta Tags -->
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TOPIK 제1과">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f0f4f8;--surf:#ffffff;--surf2:#f8fafc;--surf3:#edf2f7;
+  --brd:#d1dbe8;--brd2:#a0b4cc;
+  --acc:#2563eb;--acc2:#059669;--acc3:#dc2626;--acc4:#d97706;--acc5:#7c3aed;
+  --txt:#1e293b;--muted:#64748b;--muted2:#94a3b8;
+  --r:14px;--r2:10px;
+  --shadow:0 2px 8px rgba(0,0,0,0.08);--shadow2:0 4px 16px rgba(0,0,0,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Sans KR',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--surf);border-bottom:1px solid var(--brd);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:var(--shadow)}
+.logo{font-size:14px;font-weight:700;color:var(--acc)}
+.logo span{color:var(--muted);font-size:11px;font-weight:400;display:block;margin-top:1px}
+.prog-wrap{display:flex;align-items:center;gap:8px}
+.prog-txt{font-size:11px;color:var(--muted);white-space:nowrap}
+.pbar{width:72px;height:3px;background:var(--brd);border-radius:2px;overflow:hidden}
+.pfill{height:100%;background:var(--acc);border-radius:2px;transition:width .4s}
+.tabs{background:var(--surf);border-bottom:1px solid var(--brd);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:12px 14px;font-size:12px;font-weight:500;color:var(--muted);border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;font-family:inherit}
+.tab.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
+.stats{display:flex;background:var(--surf);border-bottom:1px solid var(--brd)}
+.st{flex:1;text-align:center;padding:9px 4px;border-right:1px solid var(--brd)}
+.st:last-child{border:none}
+.sn{font-size:17px;font-weight:700}
+.sl{font-size:10px;color:var(--muted);margin-top:1px}
+.main{flex:1;padding:16px;display:flex;flex-direction:column;align-items:center}
+#pg-card{width:100%;max-width:460px}
+.fc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.fc-cnt-wrap{display:flex;align-items:center;gap:6px}
+#fc-num-input{width:54px;padding:5px 8px;font-size:13px;font-weight:600;border:1.5px solid var(--brd);border-radius:8px;background:var(--surf2);color:var(--acc);font-family:inherit;text-align:center;outline:none;-moz-appearance:textfield;box-shadow:var(--shadow)}
+#fc-num-input::-webkit-outer-spin-button,#fc-num-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#fc-num-input:focus{border-color:var(--acc)}
+.fc-cnt{font-size:12px;color:var(--muted)}
+.fc-filters{display:flex;gap:5px;flex-wrap:wrap}
+.fc-set{font-size:11px;padding:5px 12px;border-radius:14px;border:1.5px solid var(--brd);background:var(--surf);color:var(--muted);font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500}
+.fc-set.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.fc-empty-msg{text-align:center;padding:40px 20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.fc-empty-ico{font-size:48px}
+.fc-empty-txt{font-size:16px;font-weight:600;color:var(--muted)}
+.fc-empty-sub{font-size:12px;color:var(--muted2)}
+.scene{width:100%;perspective:1200px;margin-bottom:16px}
+.card{width:100%;min-height:260px;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1);cursor:pointer;border-radius:var(--r)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;border:1.5px solid var(--brd);box-shadow:var(--shadow2)}
+.front{background:linear-gradient(145deg,#ffffff,#f0f6ff);border-color:#bdd4f0}
+.back{background:linear-gradient(145deg,#f0fdf8,#e8f5f0);border-color:#a0dcc8;transform:rotateY(180deg)}
+.fc-hint{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;font-weight:600}
+.fc-word{font-family:'Noto Serif KR',serif;font-size:34px;font-weight:600;color:var(--acc);text-align:center;line-height:1.3;margin-bottom:6px}
+.fc-pos{font-size:12px;color:var(--muted);margin-bottom:4px}
+.fc-tap{font-size:11px;color:var(--muted2);margin-top:18px}
+.bk-mong{font-size:19px;font-weight:700;color:var(--acc2);text-align:center;margin-bottom:10px;line-height:1.4}
+.bk-hanja{font-size:12px;color:var(--muted);margin-bottom:8px;text-align:left;line-height:2;padding:8px 12px;background:var(--surf3);border-radius:8px;width:100%;border:1px solid var(--brd)}
+.bk-kdef{font-size:12px;color:var(--acc);text-align:center;margin-bottom:8px;font-weight:500}
+.bk-ex{font-size:11px;color:var(--muted);text-align:center;line-height:1.7;font-style:italic;border-top:1px solid var(--brd);padding-top:10px;margin-top:4px;width:100%}
+.fc-btns{display:flex;gap:10px;width:100%;justify-content:center;margin-bottom:12px}
+.ab{flex:1;max-width:130px;padding:12px;border-radius:var(--r2);border:none;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .15s;box-shadow:var(--shadow)}
+.ab:active{transform:scale(.96)}
+.ab sub{font-size:10px;opacity:.7;font-weight:400}
+.a-no{background:#fef2f2;color:var(--acc3);border:1.5px solid #fca5a5}
+.a-sk{background:var(--surf2);color:var(--muted);border:1.5px solid var(--brd);max-width:72px}
+.a-ok{background:#f0fdf4;color:var(--acc2);border:1.5px solid #86efac}
+.fc-nav{display:flex;gap:8px;justify-content:center}
+.nb{padding:8px 18px;border-radius:8px;border:1.5px solid var(--brd);background:var(--surf);color:var(--txt);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500;box-shadow:var(--shadow)}
+.nb:hover{background:var(--surf3);border-color:var(--brd2)}
+.nb:disabled{opacity:.35;cursor:default}
+#pg-quiz{width:100%;max-width:460px}
+.qpbar{width:100%;height:4px;background:var(--brd);border-radius:2px;margin-bottom:14px;overflow:hidden}
+.qpfill{height:100%;background:var(--acc5);border-radius:2px;transition:width .3s}
+.qbox{background:var(--surf);border:1.5px solid var(--brd);border-radius:var(--r);padding:20px;margin-bottom:12px;text-align:center;box-shadow:var(--shadow)}
+.qlbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;font-weight:600}
+.qword{font-family:'Noto Serif KR',serif;font-size:26px;font-weight:600;color:var(--acc);margin-bottom:4px;line-height:1.35}
+.qpos{font-size:12px;color:var(--muted)}
+.qopts{display:flex;flex-direction:column;gap:8px}
+.qopt{padding:13px 16px;border-radius:var(--r2);border:1.5px solid var(--brd);background:var(--surf);color:var(--txt);font-size:13px;font-family:inherit;cursor:pointer;text-align:left;transition:all .15s;line-height:1.4;box-shadow:var(--shadow)}
+.qopt:hover:not(:disabled){border-color:var(--acc);background:#eff6ff}
+.qopt.ok{background:#f0fdf4;border-color:var(--acc2);color:var(--acc2);font-weight:600}
+.qopt.no{background:#fef2f2;border-color:var(--acc3);color:var(--acc3)}
+.qopt:disabled{cursor:default}
+.qexpl{margin-top:10px;padding:12px;background:var(--surf2);border-radius:10px;font-size:11px;color:var(--muted);line-height:1.7;display:none;border:1px solid var(--brd)}
+.qexpl.on{display:block}
+.qnext{margin-top:12px;width:100%;padding:12px;border-radius:var(--r2);background:var(--acc);border:none;color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;display:none;box-shadow:var(--shadow)}
+.qnext.on{display:block}
+#pg-fill{width:100%;max-width:520px}
+.fill-prow{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.fill-ptxt{font-size:12px;color:var(--muted)}
+.fill-score{font-size:12px;color:var(--acc2);font-weight:700}
+.fill-q{background:var(--surf);border:1.5px solid var(--brd);border-radius:var(--r);padding:18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.fill-meta{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.fill-pos{font-size:11px;color:var(--acc);padding:3px 9px;border-radius:10px;border:1.5px solid #bdd4f0;background:#eff6ff;font-weight:600}
+.fill-cat-badge{font-size:11px;color:var(--acc4);padding:3px 9px;border-radius:10px;border:1.5px solid #fde68a;background:#fffbeb;font-weight:500}
+.fill-num{font-size:11px;color:var(--muted);margin-left:auto}
+.fill-sent{font-size:14px;line-height:2;color:var(--txt);margin-bottom:14px;word-break:keep-all}
+.fill-sent .blank{display:inline-block;min-width:70px;padding:2px 10px;border-bottom:2.5px solid var(--acc);color:var(--acc);font-weight:700;border-radius:4px 4px 0 0;transition:all .2s}
+.fill-sent .blank.rev{border-color:var(--acc2);color:var(--acc2);background:#f0fdf4}
+.fill-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.fill-ch{padding:10px 12px;border-radius:var(--r2);border:1.5px solid var(--brd);background:var(--surf2);color:var(--txt);font-size:12px;font-family:inherit;cursor:pointer;text-align:center;transition:all .15s;line-height:1.4;font-weight:500}
+.fill-ch:hover:not(:disabled){border-color:var(--acc);background:#eff6ff}
+.fill-ch.ok{background:#f0fdf4;border-color:var(--acc2);color:var(--acc2);font-weight:700}
+.fill-ch.no{background:#fef2f2;border-color:var(--acc3);color:var(--acc3)}
+.fill-ch:disabled{cursor:default}
+.fill-hint{font-size:11px;color:var(--muted);padding:9px 12px;background:var(--surf2);border-radius:8px;margin-bottom:8px;line-height:1.65;display:none;border:1px solid var(--brd)}
+.fill-hint.on{display:block}
+.fill-nav{display:flex;gap:8px}
+.btn-hint{flex:1;padding:11px;border-radius:var(--r2);background:var(--surf2);color:var(--muted);border:1.5px solid var(--brd);font-size:12px;font-family:inherit;cursor:pointer;font-weight:500}
+.btn-hint:hover{background:var(--surf3)}
+.btn-fnext{flex:1;padding:11px;border-radius:var(--r2);background:var(--acc);color:#fff;border:none;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:none;box-shadow:var(--shadow)}
+.btn-fnext.on{display:block}
+.fill-restart{width:100%;padding:12px;border-radius:var(--r2);background:var(--surf2);color:var(--txt);border:1.5px solid var(--brd);font-size:13px;font-family:inherit;cursor:pointer;margin-top:10px;display:none;font-weight:500}
+.fill-restart.on{display:block}
+#pg-list{width:100%;max-width:520px}
+.srch{width:100%;padding:10px 14px;font-size:14px;border:1.5px solid var(--brd);border-radius:var(--r2);background:var(--surf);color:var(--txt);font-family:inherit;margin-bottom:10px;outline:none;box-shadow:var(--shadow)}
+.srch:focus{border-color:var(--acc)}
+.frow{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.fb{padding:5px 12px;border-radius:14px;border:1.5px solid var(--brd);background:var(--surf);color:var(--muted);font-size:11px;font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500}
+.fb.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.wlist{display:flex;flex-direction:column;gap:7px}
+.wi{background:var(--surf);border:1.5px solid var(--brd);border-radius:var(--r);overflow:hidden;transition:all .15s;box-shadow:var(--shadow)}
+.wi:hover{border-color:var(--brd2)}
+.wi.known{border-left:4px solid var(--acc2)}
+.wi.unknown{border-left:4px solid var(--acc3)}
+.wi-head{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;cursor:pointer}
+.wi-wc{min-width:90px;flex-shrink:0}
+.wi-word{font-family:'Noto Serif KR',serif;font-size:15px;font-weight:600;color:var(--acc);line-height:1.35}
+.wi-pos{font-size:10px;color:var(--muted);margin-top:2px;font-weight:500}
+.wi-ic{flex:1}
+.wi-mong{font-size:13px;color:var(--acc2);font-weight:600;line-height:1.4}
+.wi-kdef{font-size:11px;color:var(--muted);margin-top:2px}
+.wi-st{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--brd);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:2px;cursor:pointer;transition:all .15s;font-weight:700}
+.wi-st.known{background:#f0fdf4;border-color:var(--acc2);color:var(--acc2)}
+.wi-st.unknown{background:#fef2f2;border-color:var(--acc3);color:var(--acc3)}
+.wi-body{display:none;padding:0 14px 14px}
+.wi.open .wi-body{display:block}
+.wi-hanja{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:2;padding:9px 12px;background:var(--surf2);border-radius:8px;border:1px solid var(--brd)}
+.ex-list{display:flex;flex-direction:column;gap:7px}
+.ex-item{background:var(--surf2);border-radius:8px;padding:10px 12px;border-left:3px solid var(--acc4)}
+.ex-num{font-size:10px;color:var(--acc4);font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.ex-sent{font-size:12px;color:var(--txt);line-height:1.7}
+.done{display:none;flex-direction:column;align-items:center;padding:40px 20px;text-align:center;gap:14px;width:100%}
+.done.on{display:flex}
+.done-ico{font-size:60px}
+.done-t{font-size:22px;font-weight:700;color:var(--acc2)}
+.done-s{font-size:13px;color:var(--muted);line-height:1.6;max-width:320px}
+.done-btn{padding:12px 32px;border-radius:var(--r2);background:var(--acc);border:none;color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:var(--shadow)}
+/* PWA Install Banner */
+.install-banner{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--surf);border-top:1.5px solid var(--brd);padding:12px 16px;z-index:300;align-items:center;gap:10px;box-shadow:0 -2px 12px rgba(0,0,0,0.1)}
+.install-banner.show{display:flex}
+.ib-txt{flex:1;font-size:12px;color:var(--muted);line-height:1.4}
+.ib-txt b{color:var(--txt);display:block;font-size:13px;margin-bottom:2px}
+.ib-btn{padding:8px 16px;border-radius:8px;background:var(--acc);color:#fff;border:none;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
+.ib-close{background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:4px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><div class="logo">제1과 어휘 цээжлэх<span>87 үг · 261 жишээ өгүүлбэр</span></div></div>
+  <div class="prog-wrap"><span class="prog-txt" id="prog-txt">0/87</span><div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div></div>
+</div>
+<div class="tabs">
+  <button class="tab on" onclick="goTab('card',this)">🃏 Карт</button>
+  <button class="tab" onclick="goTab('quiz',this)">📝 MC тест</button>
+  <button class="tab" onclick="goTab('fill',this)">✍️ TOPIK тест</button>
+  <button class="tab" onclick="goTab('list',this)">📋 Жагсаалт</button>
+</div>
+<div class="stats">
+  <div class="st"><div class="sn" style="color:var(--acc)" id="s-all">87</div><div class="sl">Нийт</div></div>
+  <div class="st"><div class="sn" style="color:var(--acc2)" id="s-kn">0</div><div class="sl">Мэдэх</div></div>
+  <div class="st"><div class="sn" style="color:var(--acc3)" id="s-uk">0</div><div class="sl">Мэдэхгүй</div></div>
+  <div class="st"><div class="sn" style="color:var(--acc4)" id="s-pct">0%</div><div class="sl">Явц</div></div>
+</div>
+<div class="main">
+<div id="pg-card">
+  <div class="fc-top">
+    <div class="fc-cnt-wrap">
+      <input type="number" id="fc-num-input" min="1" placeholder="1" oninput="jumpToCard(this.value)">
+      <span class="fc-cnt" id="fc-cnt">/ 87</span>
+    </div>
+    <div class="fc-filters">
+      <button class="fc-set on" onclick="setDeck('all',this)">Бүгд</button>
+      <button class="fc-set" onclick="setDeck('uk',this)">Мэдэхгүй</button>
+    </div>
+  </div>
+  <div id="fc-empty" class="fc-empty-msg" style="display:none">
+    <div class="fc-empty-ico">📭</div>
+    <div class="fc-empty-txt" id="fc-empty-txt">Мэдэхгүй үг байхгүй байна</div>
+    <div class="fc-empty-sub">Карт дээр ✗ тэмдэглэсний дараа энд харагдана</div>
+  </div>
+  <div class="scene"><div class="card" id="fc-card" onclick="flipCard()">
+    <div class="face front"><div class="fc-hint">Солонгос үг</div><div class="fc-word" id="fc-w"></div><div class="fc-pos" id="fc-p"></div><div class="fc-tap">👆 дарж орчуулга харах</div></div>
+    <div class="face back"><div class="fc-hint">Орчуулга</div><div class="bk-mong" id="bk-m"></div><div class="bk-hanja" id="bk-h"></div><div class="bk-kdef" id="bk-k"></div><div class="bk-ex" id="bk-e"></div></div>
+  </div></div>
+  <div class="fc-btns" id="fc-btns" style="display:none">
+    <button class="ab a-no" onclick="markFC(false)">✗<sub>Мэдэхгүй</sub></button>
+    <button class="ab a-sk" onclick="nextFC()">→<sub>Алгасах</sub></button>
+    <button class="ab a-ok" onclick="markFC(true)">✓<sub>Мэдэх</sub></button>
+  </div>
+  <div class="fc-nav" id="fc-nav">
+    <button class="nb" id="fc-prev" onclick="prevFC()">‹ Өмнөх</button>
+    <button class="nb" onclick="shuffleFC()">⇄ Холих</button>
+    <button class="nb" id="fc-next" onclick="nextFC()">Дараах ›</button>
+  </div>
+  <div class="done" id="fc-done"><div class="done-ico">🎉</div><div class="done-t">Дууслаа!</div><div class="done-s" id="fc-done-s"></div><button class="done-btn" onclick="restartFC()">Дахин эхлэх</button></div>
+</div>
+<div id="pg-quiz" class="hidden">
+  <div class="qpbar"><div class="qpfill" id="qpf" style="width:0%"></div></div>
+  <div class="qbox" id="qbox"><div class="qlbl">Монгол орчуулгыг сонго</div><div class="qword" id="q-w"></div><div class="qpos" id="q-p"></div></div>
+  <div class="qopts" id="q-opts"></div>
+  <div class="qexpl" id="q-expl"></div>
+  <button class="qnext" id="q-next" onclick="qNext()">Дараах →</button>
+  <div class="done" id="q-done"><div class="done-ico">🏆</div><div class="done-t">MC тест дууслаа!</div><div class="done-s" id="q-done-s"></div><button class="done-btn" onclick="startQ()">Дахин тест өгөх</button></div>
+</div>
+<div id="pg-fill" class="hidden">
+  <div class="fill-prow"><span class="fill-ptxt" id="fill-ptxt">1 / 30</span><span class="fill-score" id="fill-sc">✓ 0 / 0</span></div>
+  <div class="fill-q" id="fill-q">
+    <div class="fill-meta" id="fill-meta"></div>
+    <div class="fill-sent" id="fill-sent"></div>
+    <div class="fill-choices" id="fill-ch"></div>
+    <div class="fill-hint" id="fill-hint"></div>
+    <div class="fill-nav">
+      <button class="btn-hint" onclick="showHint()">💡 Тайлбар харах</button>
+      <button class="btn-fnext" id="fill-next" onclick="nextFill()" style="display:none">Дараах →</button>
+    </div>
+  </div>
+  <button class="fill-restart" id="fill-restart" onclick="startFill()">🔄 Дахин эхлэх</button>
+  <div class="done" id="fill-done"><div class="done-ico">🌟</div><div class="done-t">TOPIK тест дууслаа!</div><div class="done-s" id="fill-done-s"></div><button class="done-btn" onclick="startFill()">Дахин тест өгөх</button></div>
+</div>
+<div id="pg-list" class="hidden">
+  <input class="srch" type="text" placeholder="Үг хайх... (예: 헌혈, 선거, цус...)" oninput="onSrch(this.value)">
+  <div class="frow">
+    <button class="fb on" onclick="listFilt('all',this)">Бүгд (87)</button>
+    <button class="fb" onclick="listFilt('known',this)">Мэдэх</button>
+    <button class="fb" onclick="listFilt('unknown',this)">Мэдэхгүй</button>
+    <button class="fb" onclick="listFilt('new',this)">Шинэ</button>
+  </div>
+  <div class="wlist" id="wlist"></div>
+</div>
+</div>
+
+<!-- PWA Install Banner -->
+<div class="install-banner" id="install-banner">
+  <div class="ib-txt">
+    <b>📱 Утсандаа суулгах</b>
+    Дэлгэцэнд нэмж апп шиг ашиглах
+  </div>
+  <button class="ib-btn" id="install-btn">Суулгах</button>
+  <button class="ib-close" onclick="closeBanner()">×</button>
+</div>
+
+<script>
+const VOCAB=[{"word": "지원하다", "pos": "(동사)", "hanja": "지(支)=тулах, дэмжих\n원(援)=туслах, дэмжих", "mongolian": "дэмжих, туслах, өргөдөл гаргах", "korean_def": "도움을 주거나 신청하다", "example": "장학금을 지원하여 어려운 학생들을 돕고 있다.", "set": 1}, {"word": "청첩장", "pos": "(명사)", "hanja": "청(請)=урих\n첩(帖)=хуудас, захиа\n장(狀)=бичиг, урилга", "mongolian": "хурим/ёслолын урилга", "korean_def": "결혼식에 초대하는 카드", "example": "친구에게서 결혼 청첩장을 받았다.", "set": 1}, {"word": "수량", "pos": "(명사)", "hanja": "수(數)=тоо\n량(量)=хэмжээ", "mongolian": "тоо хэмжээ, хэмжилт", "korean_def": "물건의 개수나 분량", "example": "주문 수량을 정확히 확인해 주세요.", "set": 1}, {"word": "도배", "pos": "(명사)", "hanja": "도(塗)=будах, наах\n배(褙)=хэрхэх, бүрэх", "mongolian": "цаасан бүрээс, нэг л зүйлээр дүүргэх", "korean_def": "벽에 종이를 바르거나 같은 내용으로 가득 채움", "example": "댓글 창이 같은 내용으로 도배되어 있었다.", "set": 1}, {"word": "푸념하다", "pos": "(동사)", "hanja": "고유어 (순우리말)", "mongolian": "гомдол гаргах, бухимдлаа илэрхийлэх", "korean_def": "불만이나 걱정을 말로 늘어놓다", "example": "그는 매일 회사 일에 대해 푸념하곤 했다.", "set": 1}, {"word": "재능 기부", "pos": "(명사)", "hanja": "재(才)=авьяас\n능(能)=чадвар\n기(寄)=хандивлах\n부(附)=нэмэх", "mongolian": "авьяасаа сайн дурын үйлсэд хандивлах", "korean_def": "자신의 재능을 사회를 위해 무료로 제공함", "example": "그는 음악 재능 기부로 소외된 아이들에게 강의했다.", "set": 1}, {"word": "시각장애인", "pos": "(명사)", "hanja": "시(視)=харах\n각(覺)=мэдрэх\n장(障)=саад\n애(礙)=тотгор\n인(人)=хүн", "mongolian": "харааны бэрхшээлтэй хүн", "korean_def": "눈이 보이지 않거나 잘 보이지 않는 사람", "example": "시각장애인을 위한 점자 안내판이 설치되었다.", "set": 1}, {"word": "점자", "pos": "(명사)", "hanja": "점(點)=цэг\n자(字)=үсэг, тэмдэг", "mongolian": "Брайлийн цэгэн бичиг", "korean_def": "시각장애인이 손으로 읽는 돌출된 점으로 된 문자", "example": "이 책은 점자로도 출판되었다.", "set": 1}, {"word": "시각장애", "pos": "(명사)", "hanja": "시(視)=харах\n각(覺)=мэдрэх\n장(障)=саад\n애(礙)=тотгор", "mongolian": "харааны бэрхшээл", "korean_def": "시력을 잃거나 시력에 이상이 생긴 상태", "example": "시각장애를 가진 분들도 쉽게 이용할 수 있는 앱이 개발되었다.", "set": 1}, {"word": "낭독", "pos": "(명사)", "hanja": "낭(朗)=тод\n독(讀)=унших", "mongolian": "чанга уншилт, уран унших", "korean_def": "글을 소리 내어 읽음", "example": "시 낭독회에서 그녀의 목소리가 모두를 감동시켰다.", "set": 1}, {"word": "음성", "pos": "(명사)", "hanja": "음(音)=дуу\n성(聲)=хоолой", "mongolian": "дуу хоолой, аудио", "korean_def": "사람의 목소리나 소리", "example": "음성 인식 기술이 날로 발전하고 있다.", "set": 1}, {"word": "영상", "pos": "(명사)", "hanja": "영(映)=тусгах\n상(像)=дүрс", "mongolian": "видео, дүрс зураг", "korean_def": "움직이는 화면이나 이미지", "example": "강의 영상을 온라인에 올려 누구나 볼 수 있게 했다.", "set": 1}, {"word": "강좌", "pos": "(명사)", "hanja": "강(講)=заах\n좌(座)=суудал", "mongolian": "хичээл, курс, лекц", "korean_def": "특정 과목의 강의나 수업", "example": "온라인 강좌를 통해 집에서도 공부할 수 있다.", "set": 1}, {"word": "개설", "pos": "(명사)", "hanja": "개(開)=нээх\n설(設)=байгуулах", "mongolian": "нээх, байгуулах, шинэ зүйл эхлүүлэх", "korean_def": "새로 만들거나 열다", "example": "새 학기를 맞아 다양한 강좌가 개설되었다.", "set": 1}, {"word": "검색창", "pos": "(명사)", "hanja": "검(檢)=шалгах\n색(索)=хайх\n창(窓)=цонх", "mongolian": "хайлтын нүд, хайх талбар", "korean_def": "인터넷에서 내용을 찾기 위해 검색어를 입력하는 칸", "example": "검색창에 키워드를 입력하면 결과가 바로 나온다.", "set": 1}, {"word": "풍요롭다", "pos": "(형용사)", "hanja": "풍(豊)=элбэг\n요(饒)=баялаг", "mongolian": "элбэг дэлбэг байх, баялаг байх", "korean_def": "넉넉하고 풍성하다", "example": "이 지역은 천연자원이 풍요로워 관광객이 많다.", "set": 1}, {"word": "취지", "pos": "(명사)", "hanja": "취(趣)=утга\n지(旨)=зорилго", "mongolian": "зорилго, санаа, үзэл баримтлал", "korean_def": "어떤 일을 하게 된 목적이나 의도", "example": "이 행사의 취지는 환경 보호에 대한 인식을 높이는 것이다.", "set": 1}, {"word": "초창기", "pos": "(명사)", "hanja": "초(初)=эхний\n창(創)=эхлэх\n기(期)=үе", "mongolian": "эхэн үе, анхны үе шат", "korean_def": "어떤 일이나 조직이 처음 시작되는 시기", "example": "회사 초창기에는 직원이 다섯 명밖에 없었다.", "set": 1}, {"word": "인재", "pos": "(명사)", "hanja": "인(人)=хүн\n재(才)=авьяас", "mongolian": "авьяаслаг хүн, чадварлаг хүн", "korean_def": "재능이나 능력이 뛰어난 사람", "example": "기업들은 우수한 인재를 확보하기 위해 경쟁하고 있다.", "set": 1}, {"word": "발굴하다", "pos": "(동사)", "hanja": "발(發)=гарах\n굴(掘)=ухах", "mongolian": "илрүүлэх, нээх, олж мэдэх", "korean_def": "숨겨진 것을 찾아내다", "example": "새로운 인재를 발굴하기 위한 오디션이 열렸다.", "set": 1}, {"word": "환원", "pos": "(명사)", "hanja": "환(還)=буцах\n원(元)=анхны", "mongolian": "буцааж өгөх, нийгэмд хандивлах", "korean_def": "본래대로 돌려줌 또는 이익을 사회에 돌려줌", "example": "그는 성공 후 사회 환원을 위해 장학 재단을 설립했다.", "set": 1}, {"word": "다방면", "pos": "(명사)", "hanja": "다(多)=олон\n방(方)=тал\n면(面)=нүүр", "mongolian": "олон тал, олон чиглэл", "korean_def": "여러 방면이나 분야", "example": "그는 다방면에 걸쳐 뛰어난 재능을 보이고 있다.", "set": 1}, {"word": "병행되다", "pos": "(동사)", "hanja": "병(竝)=зэрэгцэх\n행(行)=явах", "mongolian": "зэрэгцэн явагдах, хамт хийгдэх", "korean_def": "두 가지 이상의 일이 동시에 함께 이루어지다", "example": "이론 교육과 실습이 병행되어야 효과적이다.", "set": 1}, {"word": "몸담다", "pos": "(동사)", "hanja": "고유어 (순우리말)", "mongolian": "ажиллах, харьяалагдах, гишүүн байх", "korean_def": "어떤 집단이나 분야에 속해 활동하다", "example": "그는 20년간 교육계에 몸담아 왔다.", "set": 1}, {"word": "오지", "pos": "(명사)", "hanja": "오(奧)=гүн\n지(地)=газар", "mongolian": "алслагдсан нутаг, хол газар", "korean_def": "교통이 불편한 외딴 곳", "example": "오지 마을에 의료 봉사팀이 파견되었다.", "set": 1}, {"word": "재해", "pos": "(명사)", "hanja": "재(災)=гамшиг\n해(害)=хор", "mongolian": "гамшиг, байгалийн аюул", "korean_def": "자연 현상으로 인한 피해", "example": "재해가 발생하면 정부는 즉각 지원에 나서야 한다.", "set": 1}, {"word": "처참하다", "pos": "(형용사)", "hanja": "처(悽)=харамсах\n참(慘)=аймшигтай", "mongolian": "аймшигтай байх, харуусалтай байх", "korean_def": "매우 참혹하고 비참하다", "example": "화재 현장은 처참한 모습이었다.", "set": 1}, {"word": "지구촌", "pos": "(명사)", "hanja": "지(地)=дэлхий\n구(球)=бөмбөрцөг\n촌(村)=тосгон", "mongolian": "дэлхийн нийгэм, глобал тосгон", "korean_def": "지구 전체를 하나의 마을처럼 이르는 말", "example": "지구촌 곳곳에서 기후 변화의 영향이 나타나고 있다.", "set": 1}, {"word": "얼음찜질", "pos": "(명사)", "hanja": "고유어 (순우리말)", "mongolian": "мөсөн жин, мөсөөр эмчлэх", "korean_def": "다친 부위에 얼음을 대어 치료하는 것", "example": "발목을 삐었을 때는 즉시 얼음찜질을 해야 한다.", "set": 1}, {"word": "벼락치기", "pos": "(명사)", "hanja": "고유어 (순우리말)", "mongolian": "сүүлийн мөчид шуурхай бэлтгэх", "korean_def": "마감 직전에 급하게 하는 것", "example": "벼락치기로 공부한 내용은 금방 잊어버린다.", "set": 1}, {"word": "체력이 달리다", "pos": "(관용구)", "hanja": "고유어 (순우리말)", "mongolian": "биеийн хүч дутах, бие муудах", "korean_def": "몸의 힘이 부족하다", "example": "나이가 들수록 체력이 달려 힘든 일을 하기 어렵다.", "set": 1}, {"word": "연령대", "pos": "(명사)", "hanja": "연(年)=жил\n령(齡)=нас\n대(帶)=ангилал", "mongolian": "насны бүлэг, насны ангилал", "korean_def": "일정한 범위의 나이 집단", "example": "이 앱은 20대 연령대에서 가장 많이 사용된다.", "set": 1}, {"word": "투표율", "pos": "(명사)", "hanja": "투(投)=хаях\n표(票)=санал хуудас\n율(率)=хувь", "mongolian": "санал хурааллын оролцооны хувь", "korean_def": "전체 유권자 중 투표에 참가한 비율", "example": "이번 선거의 투표율이 역대 최저를 기록했다.", "set": 1}, {"word": "투표일", "pos": "(명사)", "hanja": "투(投)=хаях\n표(票)=санал хуудас\n일(日)=өдөр", "mongolian": "санал хурааллын өдөр", "korean_def": "선거 투표를 하는 날", "example": "투표일에는 직장인도 투표를 위해 일찍 퇴근할 수 있다.", "set": 1}, {"word": "투표소", "pos": "(명사)", "hanja": "투(投)=хаях\n표(票)=санал хуудас\n소(所)=газар", "mongolian": "санал хурааллын байр", "korean_def": "투표하는 장소", "example": "가까운 투표소에서 소중한 한 표를 행사하세요.", "set": 1}, {"word": "부재자", "pos": "(명사)", "hanja": "부(不)=үгүй\n재(在)=байх\n자(者)=хүн", "mongolian": "байхгүй хүн, эзэнгүй", "korean_def": "특정 장소에 없는 사람", "example": "해외 체류자는 부재자 투표로 선거에 참여할 수 있다.", "set": 1}, {"word": "간소화하다", "pos": "(동사)", "hanja": "간(簡)=хялбар\n소(素)=энгийн\n화(化)=болгох", "mongolian": "хялбарчлах, энгийн болгох", "korean_def": "복잡한 것을 간단하게 만들다", "example": "행정 절차를 간소화하여 국민의 편의를 높였다.", "set": 1}, {"word": "사회관계망 서비스", "pos": "(명사)", "hanja": "사(社)=нийгэм\n회(會)=чуулга\n관(關)=холбоо\n망(網)=сүлжээ", "mongolian": "сошиал медиа, SNS", "korean_def": "인터넷에서 사람들이 관계를 맺는 서비스(SNS)", "example": "사회관계망 서비스를 통해 선거 정보가 빠르게 퍼졌다.", "set": 1}, {"word": "유권자", "pos": "(명사)", "hanja": "유(有)=байх\n권(權)=эрх\n자(者)=хүн", "mongolian": "сонгогч, санал өгөх эрхтэй иргэн", "korean_def": "선거에서 투표할 권리가 있는 사람", "example": "유권자들의 적극적인 참여가 민주주의를 지킨다.", "set": 1}, {"word": "국회의원", "pos": "(명사)", "hanja": "국(國)=улс\n회(會)=хурал\n의(議)=зөвлөлдөх\n원(員)=гишүүн", "mongolian": "парламентын гишүүн, улсын хурлын депутат", "korean_def": "국민의 대표로 국회에서 일하는 사람", "example": "국회의원 선거가 4년마다 열린다.", "set": 1}, {"word": "선거", "pos": "(명사)", "hanja": "선(選)=сонгох\n거(擧)=дэвшүүлэх", "mongolian": "сонгууль", "korean_def": "투표로 대표자를 뽑는 일", "example": "민주주의 사회에서 선거는 매우 중요한 제도이다.", "set": 1}, {"word": "저조하다", "pos": "(형용사)", "hanja": "저(低)=доогуур\n조(調)=байдал", "mongolian": "бага байх, доогуур байх, идэвхигүй байх", "korean_def": "수준이나 상태가 낮다", "example": "이번 행사는 참여율이 저조하여 아쉬움을 남겼다.", "set": 1}, {"word": "상승세", "pos": "(명사)", "hanja": "상(上)=дээш\n승(昇)=гарах\n세(勢)=хандлага", "mongolian": "өсөх хандлага, дээшлэх чиг хандлага", "korean_def": "점점 올라가는 경향이나 기세", "example": "최근 집값이 상승세를 보이고 있다.", "set": 1}, {"word": "고무적", "pos": "(관형사)", "hanja": "고(鼓)=дэмжих\n무(舞)=урам\n적(的)=~ийн", "mongolian": "урам зориг өгдөг, дэмжлэг болдог", "korean_def": "용기나 의욕을 북돋아 주는", "example": "젊은 층의 투표율 상승은 매우 고무적인 현상이다.", "set": 1}, {"word": "냉소적", "pos": "(관형사)", "hanja": "냉(冷)=хүйтэн\n소(笑)=инээмсэглэл\n적(的)=~ийн", "mongolian": "хүйтэн хандлагатай, дорд үзсэн", "korean_def": "비웃거나 냉담하게 바라보는", "example": "그는 정치에 냉소적인 태도를 보였다.", "set": 1}, {"word": "외지", "pos": "(명사)", "hanja": "외(外)=гадна\n지(地)=газар", "mongolian": "гадны газар, алслагдсан нутаг", "korean_def": "자신이 사는 곳이 아닌 다른 지역", "example": "외지에서 온 학생들을 위해 기숙사가 마련되었다.", "set": 1}, {"word": "기꺼이", "pos": "(부사)", "hanja": "고유어 (순우리말)", "mongolian": "дуртайяа, сайн дураараа, баяртайгаар", "korean_def": "즐겁게 자진해서", "example": "그는 기꺼이 봉사 활동에 참여하겠다고 했다.", "set": 1}, {"word": "설득력", "pos": "(명사)", "hanja": "설(說)=хэлэх\n득(得)=олох\n력(力)=хүч", "mongolian": "итгүүлэх чадвар, ятгах хүч", "korean_def": "남을 납득시키는 힘", "example": "그의 주장은 설득력이 있어 많은 사람들이 동의했다.", "set": 1}, {"word": "헌혈", "pos": "(명사)", "hanja": "헌(獻)=хандивлах\n혈(血)=цус", "mongolian": "цус хандивлах", "korean_def": "다른 사람을 위해 자신의 피를 기증하는 일", "example": "헌혈은 생명을 살리는 가장 쉬운 방법 중 하나이다.", "set": 1}, {"word": "고귀하다", "pos": "(형용사)", "hanja": "고(高)=өндөр\n귀(貴)=үнэт", "mongolian": "эрхэм дээд байх, үнэт байх", "korean_def": "매우 귀하고 소중하다", "example": "생명은 무엇과도 바꿀 수 없는 고귀한 것이다.", "set": 1}, {"word": "부쩍", "pos": "(부사)", "hanja": "고유어 (순우리말)", "mongolian": "гэнэт ихсэж, хурдан өсч, эрс нэмэгдэж", "korean_def": "갑자기 두드러지게 늘거나 변하는 모양", "example": "요즘 부쩍 날씨가 추워졌다.", "set": 1}, {"word": "급감하다", "pos": "(동사)", "hanja": "급(急)=яаралтай\n감(減)=буурах", "mongolian": "огцом буурах, хурдан багасах", "korean_def": "갑자기 크게 줄어들다", "example": "출생률이 급감하면서 학교 수가 줄어들고 있다.", "set": 1}, {"word": "베풀다", "pos": "(동사)", "hanja": "고유어 (순우리말)", "mongolian": "хандивлах, туслах, сайн сайхан хийх", "korean_def": "남에게 도움이나 은혜를 주다", "example": "어려운 이웃에게 도움을 베푸는 것이 진정한 나눔이다.", "set": 1}, {"word": "위태롭다", "pos": "(형용사)", "hanja": "위(危)=аюул\n태(殆)=тулах", "mongolian": "аюулд орсон байх, эмзэг байх", "korean_def": "위험하거나 불안정한 상태에 있다", "example": "혈액이 부족해지면 많은 생명이 위태로워진다.", "set": 1}, {"word": "필자", "pos": "(명사)", "hanja": "필(筆)=бичиг\n자(者)=хүн", "mongolian": "зохиогч, нийтлэлийн бичигч", "korean_def": "글을 쓴 사람", "example": "필자는 이 글에서 헌혈의 중요성을 강조하고 있다.", "set": 1}, {"word": "외과의사", "pos": "(명사)", "hanja": "외(外)=гадна\n과(科)=салбар\n의(醫)=эмч\n사(師)=мэргэжилтэн", "mongolian": "мэс заслын эмч", "korean_def": "수술로 병을 치료하는 의사", "example": "외과의사가 되기 위해서는 오랜 훈련이 필요하다.", "set": 1}, {"word": "위독하다", "pos": "(형용사)", "hanja": "위(危)=аюул\n독(篤)=хүнд", "mongolian": "амь нас аюулд байх, маш хүнд өвчтэй байх", "korean_def": "병이 매우 심하여 생명이 위험하다", "example": "환자가 위독하여 긴급 수혈이 필요한 상황이었다.", "set": 1}, {"word": "보유량", "pos": "(명사)", "hanja": "보(保)=хадгалах\n유(有)=байх\n량(量)=хэмжээ", "mongolian": "нөөцийн хэмжээ, байгаа хэмжээ", "korean_def": "가지고 있는 양", "example": "혈액 보유량이 적정 수준 이하로 떨어졌다.", "set": 1}, {"word": "적정", "pos": "(명사/형용사)", "hanja": "적(適)=тохирох\n정(正)=зөв", "mongolian": "тохиромжтой, зохимжтой хэмжээ", "korean_def": "알맞고 바른 정도", "example": "혈압이 적정 수준을 유지해야 건강을 지킬 수 있다.", "set": 1}, {"word": "인공적", "pos": "(관형사)", "hanja": "인(人)=хүн\n공(工)=ажил\n적(的)=~ийн", "mongolian": "хиймэл, хүний гаргасан", "korean_def": "자연적이 아닌 사람이 만든", "example": "인공적으로 만든 혈액은 아직 실용화 단계에 이르지 못했다.", "set": 1}, {"word": "부디", "pos": "(부사)", "hanja": "고유어 (순우리말)", "mongolian": "гуйя, тэгнэ биз дээ, итгэл найдвар илэрхийлэх", "korean_def": "간절히 바라건대", "example": "부디 건강하게 지내시길 바랍니다.", "set": 1}, {"word": "장기", "pos": "(명사)", "hanja": "장(臟)=дотоод эрхтэн\n기(器)=хэрэгсэл", "mongolian": "дотоод эрхтэн (зүрх, элэг гэх мэт)", "korean_def": "몸 안에 있는 내부 기관", "example": "장기 기증은 다른 사람의 생명을 살릴 수 있는 숭고한 행위이다.", "set": 1}, {"word": "내레이터", "pos": "(명사)", "hanja": "외래어 — 영어 narrator", "mongolian": "дауншингч, тайлбарлагч (дуу хоолойгоор)", "korean_def": "영상이나 방송에서 내용을 말해주는 사람", "example": "이 다큐멘터리의 내레이터는 유명 배우가 맡았다.", "set": 1}, {"word": "내레이션", "pos": "(명사)", "hanja": "외래어 — 영어 narration", "mongolian": "тайлбар дуу, нарратив", "korean_def": "영상이나 방송에서 해설을 맡아 말하는 것", "example": "영화의 내레이션이 감동적으로 이야기를 이끌었다.", "set": 1}, {"word": "말끔하다", "pos": "(형용사)", "hanja": "고유어 (순우리말)", "mongolian": "цэмцгэр байх, цэвэрхэн байх", "korean_def": "아주 깨끗하고 단정하다", "example": "청소 후 방이 말끔하게 정리되었다.", "set": 1}, {"word": "다듬다", "pos": "(동사)", "hanja": "고유어 (순우리말)", "mongolian": "цэгцлэх, засах, боловсруулах", "korean_def": "매끄럽게 정리하거나 손질하다", "example": "문장을 여러 번 다듬어야 좋은 글이 완성된다.", "set": 1}, {"word": "빛을 발하다", "pos": "(관용구)", "hanja": "고유어 (순우리말)", "mongolian": "цацраг туяа гаргах, дундаасаа гялалзах", "korean_def": "능력이나 가치가 드러나다", "example": "그의 재능은 무대 위에서 빛을 발했다.", "set": 1}, {"word": "찬란하다", "pos": "(형용사)", "hanja": "찬(燦)=гялалзах\n란(爛)=гэрэлтэх", "mongolian": "гялалзах, гэрэл туяатай байх, алдаршсан", "korean_def": "매우 밝고 화려하게 빛나다", "example": "찬란한 햇빛 아래 꽃들이 만발했다.", "set": 1}, {"word": "환하다", "pos": "(형용사)", "hanja": "고유어 (순우리말)", "mongolian": "гэрэл гэгээтэй байх, тод харагдах", "korean_def": "밝고 훤하다", "example": "창문으로 햇빛이 들어와 방 안이 환했다.", "set": 1}, {"word": "속성", "pos": "(명사)", "hanja": "속(屬)=харьяалах\n성(性)=шинж", "mongolian": "шинж чанар, онцлог", "korean_def": "사물이나 개념이 가진 고유한 특성", "example": "이 재료는 방수 속성이 있어 비에 젖지 않는다.", "set": 1}, {"word": "유기 동물", "pos": "(명사)", "hanja": "유(遺)=үлдэх\n기(棄)=хаях\n동(動)=хөдөлгөх\n물(物)=амьтан", "mongolian": "орхигдсон амьтан, тэнэмэл амьтан", "korean_def": "주인에게 버려진 동물", "example": "유기 동물 문제를 해결하기 위해 입양 캠페인이 진행되었다.", "set": 1}, {"word": "복지 시설", "pos": "(명사)", "hanja": "복(福)=аз жаргал\n지(祉)=сайн сайхан\n시(施)=хэрэгжүүлэх\n설(設)=байгуулах", "mongolian": "нийгмийн халамжийн байгууллага", "korean_def": "사람들의 복지를 위해 만든 시설", "example": "노인 복지 시설을 늘려야 한다는 목소리가 커지고 있다.", "set": 1}, {"word": "활성화", "pos": "(명사)", "hanja": "활(活)=амьд\n성(性)=чанар\n화(化)=болгох", "mongolian": "идэвхижүүлэх, хөгжүүлэх", "korean_def": "활동이 활발하게 이루어지게 함", "example": "지역 경제 활성화를 위한 정책이 발표되었다.", "set": 1}, {"word": "뻔하다", "pos": "(형용사)", "hanja": "고유어 (순우리말)", "mongolian": "тодорхой байх, мэдэгдэж байх, урьдчилан харагдах", "korean_def": "결과가 이미 예측 가능하다", "example": "그 영화의 결말은 뻔해서 재미가 없었다.", "set": 1}, {"word": "기원하다", "pos": "(동사)", "hanja": "기(祈)=залбирах\n원(願)=хүсэх", "mongolian": "хүслэнгийн залбирал өргөх, амжилт хүсэх", "korean_def": "바라는 일이 이루어지도록 빌다", "example": "모두의 건강을 기원하며 새해를 맞이했다.", "set": 1}, {"word": "몸소", "pos": "(부사)", "hanja": "고유어 (순우리말)", "mongolian": "өөрөө биечлэн, биечлэн", "korean_def": "자기 몸으로 직접", "example": "선생님이 몸소 시범을 보여 주셨다.", "set": 1}, {"word": "발을 들여놓다", "pos": "(관용구)", "hanja": "고유어 (순우리말)", "mongolian": "орж эхлэх, анх удаа орох, алхам хийх", "korean_def": "어떤 분야에 처음으로 발을 내딛다", "example": "그는 처음으로 연예계에 발을 들여놓았다.", "set": 1}, {"word": "서막을 올리다", "pos": "(관용구)", "hanja": "서(序)=эхлэл\n막(幕)=хөшиг", "mongolian": "эхлэл тавих, нээлт хийх", "korean_def": "어떤 일의 시작을 알리다", "example": "새 시대의 서막을 올리는 역사적인 순간이었다.", "set": 1}, {"word": "운을 떼다", "pos": "(관용구)", "hanja": "고유어 (순우리말)", "mongolian": "эхний үг хэлэх, ярилцлагыг нээх", "korean_def": "처음으로 말을 꺼내다", "example": "그는 조심스럽게 운을 떼며 부탁을 했다.", "set": 1}, {"word": "첫 단추를 끼우다", "pos": "(관용구)", "hanja": "고유어 (순우리말)", "mongolian": "эхний алхам хийх, зөв эхлэл тавих", "korean_def": "일의 첫 시작을 하다", "example": "첫 단추를 잘 끼워야 일이 순조롭게 진행된다.", "set": 1}, {"word": "출발선에 서다", "pos": "(관용구)", "hanja": "출(出)=гарах\n발(發)=эхлэх\n선(線)=шугам", "mongolian": "эхлэлийн шугамд зогсох, шинэ эхлэл хийх", "korean_def": "새로운 시작의 지점에 놓이다", "example": "졸업 후 새로운 출발선에 서게 되었다.", "set": 1}, {"word": "동병상련", "pos": "(명사)", "hanja": "동(同)=адил\n병(病)=зовлон\n상(相)=харилцан\n련(憐)=өрөвдөх", "mongolian": "адилхан зовлон туулсан хүмүүс бие биеэ ойлгодог", "korean_def": "같은 처지에 있는 사람끼리 서로 불쌍히 여김", "example": "동병상련이라고, 같은 어려움을 겪은 사람들끼리 더 잘 이해한다.", "set": 1}, {"word": "솔선수범", "pos": "(명사)", "hanja": "솔(率)=удирдах\n선(先)=тэргүүн\n수(垂)=харуулах\n범(範)=үлгэр", "mongolian": "өөрөө тэргүүн жишээ үзүүлэх, эхлэн авч явах", "korean_def": "남보다 앞장서서 모범을 보임", "example": "리더는 솔선수범하여 팀원들에게 신뢰를 얻어야 한다.", "set": 1}, {"word": "십시일반", "pos": "(명사)", "hanja": "십(十)=арав\n시(匙)=халбага\n일(一)=нэг\n반(飯)=хоол", "mongolian": "бага бага цуглуулвал их болдог, нийлж туслах", "korean_def": "여럿이 조금씩 모아 한 사람을 돕는 것", "example": "십시일반으로 성금을 모아 이재민을 도왔다.", "set": 1}, {"word": "만장일치", "pos": "(명사)", "hanja": "만(滿)=дүүрэн\n장(場)=газар\n일(一)=нэг\n치(致)=болгох", "mongolian": "нэгдмэл санал, бүгд зөвшөөрөх", "korean_def": "모든 사람의 의견이 일치함", "example": "안건이 만장일치로 통과되었다.", "set": 1}, {"word": "수수방관", "pos": "(명사)", "hanja": "수(袖)=ханцуй\n수(手)=гар\n방(傍)=хажуу\n관(觀)=харах", "mongolian": "харж зогсох, хэрэг болгохгүй байх", "korean_def": "손을 놓고 보기만 하며 모른 체함", "example": "어려운 상황에서 수수방관하는 것은 옳지 않다.", "set": 1}, {"word": "이심전심", "pos": "(명사)", "hanja": "이(以)=~ээр\n심(心)=зүрх\n전(傳)=дамжих\n심(心)=зүрх", "mongolian": "үгэлгүй ойлголцох, сэтгэлээр дамжих", "korean_def": "말하지 않아도 서로 마음이 통함", "example": "오랜 친구 사이에는 이심전심으로 마음이 통한다.", "set": 1}];
+const SENTS={};
+const FILL_RAW=[];
+
+
+// ── LocalStorage-с статус унших ──
+let status = {};
+try {
+  const saved = localStorage.getItem('topik_status_ka1');
+  if (saved) status = JSON.parse(saved);
+} catch(e) { status = {}; }
+
+function saveStatus() {
+  try { localStorage.setItem('topik_status_ka1', JSON.stringify(status)); } catch(e) {}
+}
+
+const TOTAL=VOCAB.length;
+let deck=[...VOCAB], fcIdx=0, fcFlipped=false;
+let qDeck=[], qIdx=0, qScore=0, qAns=false;
+let fillDeck=[], fillIdx=0, fillCorrect=0, fillAns=false;
+let lFilt='all', lSearch='';
+
+function gst(w){return status[w]||'new';}
+function sst(w,s){status[w]=s;saveStatus();updStats();}
+function updStats(){
+  const kn=Object.values(status).filter(v=>v==='known').length;
+  const uk=Object.values(status).filter(v=>v==='unknown').length;
+  document.getElementById('s-kn').textContent=kn;
+  document.getElementById('s-uk').textContent=uk;
+  document.getElementById('s-pct').textContent=Math.round(kn/TOTAL*100)+'%';
+  const rev=kn+uk;
+  document.getElementById('prog-txt').textContent=rev+'/'+TOTAL;
+  document.getElementById('pfill').style.width=(rev/TOTAL*100)+'%';
+}
+function shuf(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function goTab(t,el){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  ['card','quiz','fill','list'].forEach(id=>document.getElementById('pg-'+id).classList.toggle('hidden',id!==t));
+  if(t==='quiz') startQ();
+  if(t==='fill') startFill();
+  if(t==='list') renderList();
+}
+function setDeck(f,btn){
+  document.querySelectorAll('.fc-set').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  if(f==='all') deck=[...VOCAB];
+  else if(f==='uk') deck=VOCAB.filter(v=>gst(v.word)==='unknown');
+  fcIdx=0; showFC();
+}
+function showFC(){
+  document.getElementById('fc-done').classList.remove('on');
+  const emptyEl=document.getElementById('fc-empty');
+  const sceneEl=document.querySelector('.scene');
+  const btnsEl=document.getElementById('fc-btns');
+  const navEl=document.getElementById('fc-nav');
+  if(!deck.length){
+    emptyEl.style.display='flex'; sceneEl.style.display='none';
+    btnsEl.style.display='none'; navEl.style.display='none';
+    document.getElementById('fc-cnt').textContent='/ 0';
+    const inp=document.getElementById('fc-num-input');
+    if(inp){inp.value='';inp.max=0;}
+    document.getElementById('fc-empty-txt').textContent='Мэдэхгүй үг байхгүй. Карт дээр X тэмдэглэнэ үү';
+    return;
+  }
+  emptyEl.style.display='none'; sceneEl.style.display=''; navEl.style.display='';
+  if(fcIdx>=deck.length){showFCDone();return;}
+  const d=deck[fcIdx];
+  fcFlipped=false;
+  document.getElementById('fc-card').classList.remove('flip');
+  document.getElementById('fc-w').textContent=d.word;
+  document.getElementById('fc-p').textContent=d.pos;
+  document.getElementById('bk-m').textContent=d.mongolian;
+  document.getElementById('bk-h').innerHTML=d.hanja.replace(/\n/g,'<br>');
+  document.getElementById('bk-k').textContent=d.korean_def;
+  document.getElementById('bk-e').textContent=d.example;
+  document.getElementById('fc-cnt').textContent='/ '+deck.length;
+  document.getElementById('fc-btns').style.display='none';
+  document.getElementById('fc-prev').disabled=fcIdx===0;
+  document.getElementById('fc-next').disabled=fcIdx===deck.length-1;
+  const inp=document.getElementById('fc-num-input');
+  if(inp){inp.value=fcIdx+1;inp.max=deck.length;}
+}
+function flipCard(){
+  fcFlipped=!fcFlipped;
+  document.getElementById('fc-card').classList.toggle('flip',fcFlipped);
+  if(fcFlipped) document.getElementById('fc-btns').style.display='flex';
+}
+function markFC(ok){sst(deck[fcIdx].word,ok?'known':'unknown');nextFC();}
+function nextFC(){if(fcIdx<deck.length-1){fcIdx++;showFC();}else showFCDone();}
+function prevFC(){if(fcIdx>0){fcIdx--;showFC();}}
+function shuffleFC(){deck=shuf(deck);fcIdx=0;showFC();}
+function jumpToCard(val){
+  const n=parseInt(val);
+  if(isNaN(n)||n<1||!deck.length) return;
+  fcIdx=Math.min(n,deck.length)-1;
+  document.getElementById('fc-card').classList.remove('flip');
+  fcFlipped=false;
+  document.getElementById('fc-btns').style.display='none';
+  showFC();
+}
+function showFCDone(){
+  const kn=Object.values(status).filter(v=>v==='known').length;
+  document.getElementById('fc-done-s').textContent=TOTAL+'үгнээс '+kn+' үгийг мэдэж байна ('+Math.round(kn/TOTAL*100)+'%)';
+  document.getElementById('fc-done').classList.add('on');
+}
+function restartFC(){deck=[...VOCAB];fcIdx=0;document.getElementById('fc-done').classList.remove('on');showFC();}
+function startQ(){
+  qDeck=shuf([...VOCAB]);qIdx=0;qScore=0;qAns=false;
+  document.getElementById('q-done').classList.remove('on');
+  document.getElementById('qbox').style.display='';
+  document.getElementById('q-opts').style.display='';
+  showQ();
+}
+function showQ(){
+  if(qIdx>=qDeck.length){
+    document.getElementById('qbox').style.display='none';
+    document.getElementById('q-opts').style.display='none';
+    document.getElementById('q-next').classList.remove('on');
+    document.getElementById('q-expl').classList.remove('on');
+    document.getElementById('q-done-s').textContent=qDeck.length+'개 중 '+qScore+'개! ('+Math.round(qScore/qDeck.length*100)+'%)';
+    document.getElementById('q-done').classList.add('on');
+    return;
+  }
+  qAns=false;
+  document.getElementById('qpf').style.width=(qIdx/qDeck.length*100)+'%';
+  const c=qDeck[qIdx];
+  document.getElementById('q-w').textContent=c.word;
+  document.getElementById('q-p').textContent=c.pos;
+  document.getElementById('q-expl').classList.remove('on');
+  document.getElementById('q-next').classList.remove('on');
+  const pool=shuf(VOCAB.filter(v=>v.word!==c.word)).slice(0,3);
+  const opts=shuf([...pool,c]);
+  document.getElementById('q-opts').innerHTML=opts.map(o=>'<button class="qopt" onclick="ansQ(\''+encodeURIComponent(o.word)+'\',\''+encodeURIComponent(c.word)+'\',this)">'+o.mongolian+'</button>').join('');
+}
+function ansQ(cho64,cor64,el){
+  if(qAns)return; qAns=true;
+  const cho=decodeURIComponent(cho64), cor=decodeURIComponent(cor64);
+  document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  if(cho===cor){el.classList.add('ok');qScore++;sst(cor,'known');}
+  else{el.classList.add('no');sst(cor,'unknown');document.querySelectorAll('.qopt').forEach(b=>{if(b.textContent.trim()===VOCAB.find(v=>v.word===cor).mongolian)b.classList.add('ok');});}
+  const d=VOCAB.find(v=>v.word===cor);
+  document.getElementById('q-expl').innerHTML='<b>'+d.word+'</b> '+d.pos+' — '+d.korean_def+'<br><i>'+d.example+'</i>';
+  document.getElementById('q-expl').classList.add('on');
+  document.getElementById('q-next').classList.add('on');
+}
+function qNext(){qIdx++;showQ();}
+function startFill(){
+  fillDeck=shuf([...FILL_RAW]).slice(0,30);
+  fillIdx=0;fillCorrect=0;fillAns=false;
+  document.getElementById('fill-done').classList.remove('on');
+  document.getElementById('fill-q').style.display='';
+  document.getElementById('fill-restart').classList.remove('on');
+  showFill();
+}
+function showFill(){
+  if(fillIdx>=fillDeck.length){
+    document.getElementById('fill-q').style.display='none';
+    document.getElementById('fill-restart').classList.add('on');
+    document.getElementById('fill-done-s').textContent=fillDeck.length+'개 중 '+fillCorrect+'개 정답! ('+Math.round(fillCorrect/fillDeck.length*100)+'%)';
+    document.getElementById('fill-done').classList.add('on');
+    return;
+  }
+  fillAns=false;
+  const item=fillDeck[fillIdx];
+  document.getElementById('fill-ptxt').textContent=(fillIdx+1)+' / '+fillDeck.length;
+  document.getElementById('fill-sc').textContent='OK '+fillCorrect+' / '+fillIdx;
+  document.getElementById('fill-next').style.display='none';
+  document.getElementById('fill-hint').classList.remove('on');
+  const catLabel={'noun':'명사류','verb':'동사류','adj':'형용사류','adv':'부사류','det':'관형사류'}[item.cat]||item.cat;
+  document.getElementById('fill-meta').innerHTML='<span class="fill-pos">'+item.p+'</span><span class="fill-cat-badge">'+catLabel+'</span><span class="fill-num">'+item.n+'/3</span>';
+  function escReg(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+  function findBlank(word,sentence){
+    let stem=word;
+    if(word.endsWith('하다'))stem=word.slice(0,-2);
+    else if(word.endsWith('되다'))stem=word.slice(0,-2);
+    else if(word.endsWith('다')&&word.length>2)stem=word.slice(0,-1);
+    const reg=new RegExp(escReg(stem)+'[가-힣]*');
+    const m=sentence.match(reg);
+    if(m&&m[0].length>=stem.length&&m[0].length<=word.length+8)
+      return{form:m[0],display:sentence.replace(reg,'<span class="blank" id="bl">______</span>')};
+    const bi=sentence.indexOf(word);
+    if(bi>=0){
+      let ei=bi+word.length;
+      while(ei<sentence.length&&/[가-힣]/.test(sentence[ei])&&ei-bi<word.length+6)ei++;
+      return{form:sentence.slice(bi,ei),display:sentence.slice(0,bi)+'<span class="blank" id="bl">______</span>'+sentence.slice(ei)};
+    }
+    return{form:word,display:'<span class="blank" id="bl">______</span> - '+sentence};
+  }
+  const {form,display}=findBlank(item.w,item.s);
+  document.getElementById('fill-q').dataset.form=form;
+  document.getElementById('fill-sent').innerHTML=display;
+  document.getElementById('fill-hint').innerHTML='뜻: <b>'+item.k+'</b><br>'+item.m;
+  const opts=shuf([item.w,...item.d.slice(0,3)]);
+  document.getElementById('fill-ch').innerHTML=opts.map(o=>'<button class="fill-ch" onclick="ansFill(\''+encodeURIComponent(o)+'\',\''+encodeURIComponent(item.w)+'\',this)">'+o+'</button>').join('');
+}
+function ansFill(cho64,cor64,el){
+  if(fillAns)return; fillAns=true;
+  const cho=decodeURIComponent(cho64), cor=decodeURIComponent(cor64);
+  document.querySelectorAll('.fill-ch').forEach(b=>b.disabled=true);
+  const bl=document.getElementById('bl');
+  const actualForm=document.getElementById('fill-q').dataset.form||cor;
+  if(cho===cor){el.classList.add('ok');fillCorrect++;sst(cor,'known');}
+  else{el.classList.add('no');sst(cor,'unknown');document.querySelectorAll('.fill-ch').forEach(b=>{if(b.textContent===cor)b.classList.add('ok');});}
+  if(bl){bl.textContent=actualForm;bl.classList.add('rev');}
+  document.getElementById('fill-hint').classList.add('on');
+  document.getElementById('fill-next').style.display='block';
+}
+function showHint(){document.getElementById('fill-hint').classList.add('on');}
+function nextFill(){fillIdx++;showFill();}
+function onSrch(v){lSearch=v.toLowerCase().trim();renderList();}
+function listFilt(f,btn){
+  lFilt=f;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  renderList();
+}
+function renderList(){
+  let items=VOCAB;
+  if(lFilt==='known') items=items.filter(v=>gst(v.word)==='known');
+  else if(lFilt==='unknown') items=items.filter(v=>gst(v.word)==='unknown');
+  else if(lFilt==='new') items=items.filter(v=>gst(v.word)==='new');
+  if(lSearch) items=items.filter(v=>v.word.includes(lSearch)||v.mongolian.toLowerCase().includes(lSearch)||v.korean_def.includes(lSearch));
+  document.getElementById('wlist').innerHTML=items.map(d=>{
+    const s=gst(d.word);
+    const cls=s==='known'?'known':s==='unknown'?'unknown':'';
+    const icon=s==='known'?'V':s==='unknown'?'X':'';
+    const ws=SENTS[d.word]||[];
+    const exHtml=ws.map((sent,i)=>'<div class="ex-item"><div class="ex-num">'+(i+1)+'번째 예문</div><div class="ex-sent">'+sent+'</div></div>').join('');
+    const safeId='wi_'+d.word.replace(/[^a-zA-Z0-9]/g,'_');
+    return '<div class="wi '+cls+'" id="'+safeId+'"><div class="wi-head" onclick="toggleWI(\''+safeId+'\')"><div class="wi-wc"><div class="wi-word">'+d.word+'</div><div class="wi-pos">'+d.pos+'</div></div><div class="wi-ic"><div class="wi-mong">'+d.mongolian+'</div><div class="wi-kdef">'+d.korean_def+'</div></div><div class="wi-st '+cls+'" onclick="event.stopPropagation();cycleWI(\''+encodeURIComponent(d.word)+'\',this)">'+icon+'</div></div><div class="wi-body"><div class="wi-hanja">'+d.hanja.replace(/\n/g,'<br>')+'</div><div class="ex-list">'+exHtml+'</div></div></div>';
+  }).join('')||'<div style="text-align:center;padding:2rem;color:var(--muted)">Тохирох үг олдсонгүй</div>';
+}
+function toggleWI(id){
+  const wi=document.getElementById(id);
+  const isOpen=wi.classList.contains('open');
+  document.querySelectorAll('.wi.open').forEach(w=>w.classList.remove('open'));
+  if(!isOpen)wi.classList.add('open');
+}
+function cycleWI(w64,iconEl){
+  const w=decodeURIComponent(w64);
+  const s=gst(w),next=s==='new'?'known':s==='known'?'unknown':'new';
+  sst(w,next);
+  const cls=next==='known'?'known':next==='unknown'?'unknown':'';
+  iconEl.className='wi-st '+(cls||'');
+  iconEl.textContent=next==='known'?'V':next==='unknown'?'X':'';
+  iconEl.closest('.wi').className='wi '+(cls||'');
+}
+
+// PWA
+let deferredPrompt=null;
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./service-worker.js').catch(()=>{});});
+}
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault(); deferredPrompt=e;
+  if(!/iphone|ipad|ipod/i.test(navigator.userAgent)){
+    try{if(!localStorage.getItem('topik_ka1_banner_closed'))document.getElementById('install-banner').classList.add('show');}catch(err){}
+  }
+});
+document.getElementById('install-btn').addEventListener('click',async()=>{
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt=null;
+  document.getElementById('install-banner').classList.remove('show');
+});
+function closeBanner(){
+  document.getElementById('install-banner').classList.remove('show');
+  try{localStorage.setItem('topik_ka1_banner_closed','1');}catch(e){}
+}
+window.addEventListener('appinstalled',()=>document.getElementById('install-banner').classList.remove('show'));
+
+showFC();
+updStats();
+</script>
+</body>
+</html>
